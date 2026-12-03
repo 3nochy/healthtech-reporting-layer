@@ -1,0 +1,77 @@
+===== 1. ENCOUNTER DEPARTMENT COVERAGE =====
+ total_encounters | missing_department | missing_specialty | missing_both | missing_department_with_specialty 
+------------------+--------------------+-------------------+--------------+-----------------------------------
+           138688 |              57434 |                 0 |            0 |                             57434
+(1 row)
+
+
+===== 2. MISSING DEPARTMENT BY SPECIALTY =====
+ specialty_id |       specialty_name       | encounter_count 
+--------------+----------------------------+-----------------
+          104 | General Medicine           |            6755
+          108 | Oncology                   |            6437
+          103 | Paediatrics                |            5511
+          109 | Nephrology                 |            4987
+          107 | Emergency Medicine         |            4980
+          110 | Pulmonology                |            4974
+          112 | Psychiatry                 |            4700
+          102 | Orthopaedics               |            4420
+          105 | Obstetrics and Gynaecology |            3991
+          101 | Cardiology                 |            3816
+          111 | Neurology                  |            3738
+          106 | General Surgery            |            3125
+(12 rows)
+
+
+===== 3. PROVIDER DEPARTMENT COVERAGE =====
+ total_providers | providers_missing_department | providers_missing_specialty 
+-----------------+------------------------------+-----------------------------
+             318 |                            0 |                           0
+(1 row)
+
+
+===== 4. PROVIDER DEPARTMENT AND SPECIALTY MAPPING =====
+ department_id |      department_name       | specialty_id |       specialty_name       | provider_count 
+---------------+----------------------------+--------------+----------------------------+----------------
+           208 | Oncology                   |          108 | Oncology                   |             19
+           204 | General Medicine           |          104 | General Medicine           |             17
+           220 | Oncology                   |          108 | Oncology                   |             15
+           212 | Psychiatry                 |          112 | Psychiatry                 |             14
+           211 | Neurology                  |          111 | Neurology                  |             13
+           227 | Paediatrics                |          103 | Paediatrics                |             13
+           228 | General Medicine           |          104 | General Medicine           |             13
+           207 | Emergency Medicine         |          107 | Emergency Medicine         |             12
+           224 | Psychiatry                 |          112 | Psychiatry                 |             12
+           222 | Pulmonology                |          110 | Pulmonology                |             11
+           202 | Orthopaedics               |          102 | Orthopaedics               |             10
+           209 | Nephrology                 |          109 | Nephrology                 |             10
+           232 | Nephrology                 |          109 | Nephrology                 |             10
+           203 | Paediatrics                |          103 | Paediatrics                |              9
+           217 | Obstetrics and Gynaecology |          105 | Obstetrics and Gynaecology |              9
+           229 | Obstetrics and Gynaecology |          105 | Obstetrics and Gynaecology |              9
+           231 | Emergency Medicine         |          107 | Emergency Medicine         |              9
+           233 | Pulmonology                |          110 | Pulmonology                |              9
+           210 | Pulmonology                |          110 | Pulmonology                |              8
+           213 | Cardiology                 |          101 | Cardiology                 |              8
+           214 | Orthopaedics               |          102 | Orthopaedics               |              8
+           215 | Paediatrics                |          103 | Paediatrics                |              8
+           216 | General Medicine           |          104 | General Medicine           |              8
+           221 | Nephrology                 |          109 | Nephrology                 |              8
+           223 | Neurology                  |          111 | Neurology                  |              8
+           230 | General Surgery            |          106 | General Surgery            |              8
+           219 | Emergency Medicine         |          107 | Emergency Medicine         |              7
+           225 | Cardiology                 |          101 | Cardiology                 |              7
+           226 | Orthopaedics               |          102 | Orthopaedics               |              7
+           201 | Cardiology                 |          101 | Cardiology                 |              6
+           218 | General Surgery            |          106 | General Surgery            |              5
+           205 | Obstetrics and Gynaecology |          105 | Obstetrics and Gynaecology |              4
+           206 | General Surgery            |          106 | General Surgery            |              4
+(33 rows)
+
+
+===== 5. ENCOUNTER DEPARTMENT VS PROVIDER DEPARTMENT =====
+ matching_departments | conflicting_departments | missing_encounter_department_provider_has_department | encounter_provider_not_found 
+----------------------+-------------------------+------------------------------------------------------+------------------------------
+                77457 |                    3649 |                                                57342 |                          240
+(1 row)
+

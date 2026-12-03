@@ -1,0 +1,32 @@
+===== 1. SPECIALTY AGREEMENT WHEN DEPARTMENTS CONFLICT =====
+ department_conflict_encounters | specialty_matches | specialty_conflicts | specialty_unavailable 
+--------------------------------+-------------------+---------------------+-----------------------
+                           3649 |              3618 |                  31 |                     0
+(1 row)
+
+
+===== 2. MISSING DEPARTMENT WITH PROVIDER LINKAGE =====
+      attribution_status       | encounter_count 
+-------------------------------+-----------------
+ provider_department_available |           57342
+ provider_not_found            |              92
+(2 rows)
+
+
+===== 3. DEPARTMENT CONFLICTS BY SPECIALTY =====
+ specialty_id |       specialty_name       | conflicting_encounters 
+--------------+----------------------------+------------------------
+          104 | General Medicine           |                   1001
+          108 | Oncology                   |                    610
+          110 | Pulmonology                |                    509
+          101 | Cardiology                 |                    327
+          107 | Emergency Medicine         |                    293
+          112 | Psychiatry                 |                    289
+          105 | Obstetrics and Gynaecology |                    252
+          106 | General Surgery            |                    182
+          103 | Paediatrics                |                    142
+          102 | Orthopaedics               |                     40
+          111 | Neurology                  |                      3
+          109 | Nephrology                 |                      1
+(12 rows)
+

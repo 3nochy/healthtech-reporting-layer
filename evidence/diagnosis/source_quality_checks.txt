@@ -1,0 +1,45 @@
+===== SOURCE DATA QUALITY DIAGNOSIS =====
+
+===== 1. ENCOUNTER INTEGRITY =====
+              check_name               | affected_rows 
+---------------------------------------+---------------
+ encounters_discharge_before_admission |           180
+ encounters_missing_department         |         57434
+ encounters_missing_patient            |             0
+ encounters_unknown_patient            |            95
+ encounters_unknown_provider           |           240
+(5 rows)
+
+
+===== 2. DIAGNOSIS AND PROCEDURE INTEGRITY =====
+          check_name          | affected_rows 
+------------------------------+---------------
+ diagnoses_unknown_encounter  |             0
+ procedures_unknown_encounter |             0
+(2 rows)
+
+
+===== 3. BILLING INTEGRITY =====
+           check_name           | affected_rows 
+--------------------------------+---------------
+ billing_missing_charge         |             0
+ billing_negative_charge        |           141
+ billing_negative_payment       |             0
+ billing_payment_exceeds_charge |           577
+ billing_unknown_encounter      |           311
+(5 rows)
+
+
+===== 4. REPORTING COVERAGE AND ROW COUNTS =====
+ table_name  | row_count 
+-------------+-----------
+ billing     |    136612
+ departments |        33
+ diagnoses   |    255612
+ encounters  |    138688
+ patients    |     40520
+ procedures  |    126377
+ providers   |       318
+ specialties |        12
+(8 rows)
+

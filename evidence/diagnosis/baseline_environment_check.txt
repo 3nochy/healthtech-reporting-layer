@@ -1,0 +1,16 @@
+ current_database | current_schema
+------------------+----------------
+ healthtech       | public
+(1 row)
+
+ table_name
+-------------
+ billing
+ departments
+ diagnoses
+ encounters
+ patients
+ procedures
+ providers
+ specialties
+(8 rows)

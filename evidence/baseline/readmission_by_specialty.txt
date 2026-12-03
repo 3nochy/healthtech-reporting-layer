@@ -1,0 +1,18 @@
+Timing is on.
+       specialty_name       | eligible_index_encounters | readmitted_index_encounters | readmission_rate_pct
+----------------------------+---------------------------+-----------------------------+----------------------
+ Cardiology                 |                      9047 |                        2178 |                24.07
+ Emergency Medicine         |                     12001 |                        2802 |                23.35
+ General Medicine           |                     16196 |                        3873 |                23.91
+ General Surgery            |                      7462 |                        1841 |                24.67
+ Nephrology                 |                     12049 |                        2790 |                23.16
+ Neurology                  |                      9086 |                        2110 |                23.22
+ Obstetrics and Gynaecology |                      9708 |                        2267 |                23.35
+ Oncology                   |                     15426 |                        4116 |                26.68
+ Orthopaedics               |                     10594 |                        2463 |                23.25
+ Paediatrics                |                     13197 |                        3141 |                23.80
+ Psychiatry                 |                     11164 |                        2625 |                23.51
+ Pulmonology                |                     11918 |                        2829 |                23.74
+(12 rows)
+
+Time: 3193712.662 ms (53:13.713)

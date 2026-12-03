@@ -1,37 +1,59 @@
-===== SOURCE DATA QUALITY DIAGNOSIS =====
+Timing is on.
+===== COMPREHENSIVE SOURCE DATA QUALITY DIAGNOSIS =====
+Counts show affected source rows, not necessarily confirmed errors.
+                          check_name                           | affected_rows | population | affected_pct
+---------------------------------------------------------------+---------------+------------+--------------
+ billing_excess_rows_in_identical_non_id_groups                |           420 |     136612 |         0.31
+ billing_missing_charge_amount                                 |             0 |     136612 |         0.00
+ billing_missing_encounter_id                                  |             0 |     136612 |         0.00
+ billing_missing_paid_amount                                   |             0 |     136612 |         0.00
+ billing_negative_charge                                       |           141 |     136612 |         0.10
+ billing_negative_charge_or_payment                            |           141 |     136612 |         0.10
+ billing_negative_payment                                      |             0 |     136612 |         0.00
+ billing_payment_exceeds_charge                                |           577 |     136612 |         0.42
+ billing_unknown_encounter                                     |           311 |     136612 |         0.23
+ diagnoses_blank_icd10_code                                    |             0 |     255612 |         0.00
+ diagnoses_missing_encounter_id                                |             0 |     255612 |         0.00
+ diagnoses_unknown_encounter                                   |             0 |     255612 |         0.00
+ encounter_department_differs_from_provider_current_department |          3649 |     138688 |         2.63
+ encounters_discharged_before_admission                        |           180 |     138688 |         0.13
+ encounters_missing_admission_date                             |             0 |     138688 |         0.00
+ encounters_missing_department_id                              |         57434 |     138688 |        41.41
+ encounters_missing_discharge_date                             |           565 |     138688 |         0.41
+ encounters_missing_or_blank_visit_type                        |             0 |     138688 |         0.00
+ encounters_missing_patient_id                                 |             0 |     138688 |         0.00
+ encounters_missing_provider_id                                |             0 |     138688 |         0.00
+ encounters_missing_specialty_id                               |             0 |     138688 |         0.00
+ encounter_specialty_differs_from_provider_current_specialty   |          1397 |     138688 |         1.01
+ encounters_unknown_department                                 |             0 |     138688 |         0.00
+ encounters_unknown_patient                                    |            95 |     138688 |         0.07
+ encounters_unknown_provider                                   |           240 |     138688 |         0.17
+ encounters_unknown_specialty                                  |             0 |     138688 |         0.00
+ procedures_blank_cpt_code                                     |             0 |     126377 |         0.00
+ procedures_missing_encounter_id                               |             0 |     126377 |         0.00
+ procedures_missing_provider_id                                |             0 |     126377 |         0.00
+ procedures_unknown_encounter                                  |             0 |     126377 |         0.00
+ procedures_unknown_provider                                   |             0 |     126377 |         0.00
+ providers_missing_current_department_id                       |             0 |        318 |         0.00
+ providers_missing_specialty_id                                |             0 |        318 |         0.00
+ providers_unknown_current_department                          |             0 |        318 |         0.00
+ providers_unknown_specialty                                   |             0 |        318 |         0.00
+(35 rows)
 
-===== 1. ENCOUNTER INTEGRITY =====
-              check_name               | affected_rows 
----------------------------------------+---------------
- encounters_discharge_before_admission |           180
- encounters_missing_department         |         57434
- encounters_missing_patient            |             0
- encounters_unknown_patient            |            95
- encounters_unknown_provider           |           240
-(5 rows)
+Time: 1463.020 ms (00:01.463)
 
+===== DISTINCT SOURCE VISIT TYPES: REVIEW DOMAIN VALUES =====
+ visit_type | encounter_count
+------------+-----------------
+ emergency  |           28542
+ inpatient  |           29470
+ outpatient |           80676
+(3 rows)
 
-===== 2. DIAGNOSIS AND PROCEDURE INTEGRITY =====
-          check_name          | affected_rows 
-------------------------------+---------------
- diagnoses_unknown_encounter  |             0
- procedures_unknown_encounter |             0
-(2 rows)
+Time: 40.690 ms
 
-
-===== 3. BILLING INTEGRITY =====
-           check_name           | affected_rows 
---------------------------------+---------------
- billing_missing_charge         |             0
- billing_negative_charge        |           141
- billing_negative_payment       |             0
- billing_payment_exceeds_charge |           577
- billing_unknown_encounter      |           311
-(5 rows)
-
-
-===== 4. REPORTING COVERAGE AND ROW COUNTS =====
- table_name  | row_count 
+===== SOURCE TABLE ROW COUNTS =====
+ table_name  | row_count
 -------------+-----------
  billing     |    136612
  departments |        33
@@ -43,3 +65,4 @@
  specialties |        12
 (8 rows)
 
+Time: 76.879 ms

@@ -4,7 +4,6 @@
 import argparse
 import subprocess
 import sys
-from pathlib import Path
 
 BASE_COUNTS = {
     "billing": 136612,
@@ -36,6 +35,7 @@ MIN_IDS = {
 }
 
 DATABASE = "healthtech_scale"
+DEFAULT_MULTIPLIER = 1
 
 
 def psql(sql, *, tuples=False):
@@ -67,8 +67,6 @@ def read_counts():
         if len(parts) == 2:
             result[parts[0]] = int(parts[1])
     return result
-
-
 
 def validate_dataset(multiplier):
     """Validate the original ID range and every expected replica."""
@@ -272,8 +270,9 @@ def build_sql(current_multiplier, multiplier):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--multiplier", type=int, choices=range(1, 13), required=True,
-        help="Total data size: 1 through 12 times the original",
+        "--multiplier", type=int, choices=range(1, 13),
+        default=DEFAULT_MULTIPLIER,
+        help="Total data size: 1 through 12 times the original (default: 1x)",
     )
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--dry-run", action="store_true")
@@ -355,7 +354,7 @@ def main():
     print(f"Applying {args.multiplier}x scaling to {DATABASE}...")
     psql(build_sql(current_multiplier, args.multiplier))
     print("Source-table scaling and row-count validation succeeded.")
-    print("The reporting tables still need a separate rebuild and validation.")
+    print("The reporting schema still needs a rebuild and validation.")
     return 0
 
 

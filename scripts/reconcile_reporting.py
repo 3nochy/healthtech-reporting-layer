@@ -101,6 +101,8 @@ def main():
         "source side uses the independent set-based reference rather than the known",
         "slow correlated baseline query.",
         "",
+        f"Source database: `{args.source_database}`; reporting database: `{args.reporting_database}`.",
+        "",
         "| Query | Source groups | Reporting groups | Result | Source evidence | Reporting evidence |",
         "|---|---:|---:|---|---|---|",
     ]

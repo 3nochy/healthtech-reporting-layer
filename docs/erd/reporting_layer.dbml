@@ -1,0 +1,132 @@
+Project healthtech_reporting_layer {
+  database_type: 'PostgreSQL'
+  Note: 'Dimensional reporting model. Fact grains and history rules must be preserved in the implementation.'
+}
+
+Table reporting.dim_date {
+  date_key integer [pk, note: 'YYYYMMDD']
+  calendar_date date [not null, unique]
+  year integer
+  quarter integer
+  month integer
+  month_name text
+  day_of_month integer
+}
+
+Table reporting.dim_patient {
+  patient_key bigint [pk, increment]
+  source_patient_id integer [not null, unique]
+  date_of_birth date
+  registered_at date
+  sex text
+  city text
+  region text
+}
+
+Table reporting.dim_provider {
+  provider_key bigint [pk, increment]
+  source_provider_id integer [not null, unique]
+  full_name text
+  npi text
+  specialty_source_id integer
+  active boolean
+  hired_at date
+}
+
+Table reporting.dim_specialty {
+  specialty_key bigint [pk, increment]
+  source_specialty_id integer [not null, unique]
+  specialty_name text
+}
+
+Table reporting.dim_department {
+  department_key bigint [pk, increment]
+  source_department_id integer [not null, unique]
+  department_name text
+  hospital_id integer
+  hospital_name text
+  Note: 'Department recorded on the source encounter. Does not imply a verified provider assignment history.'
+}
+
+Table reporting.dim_visit_type {
+  visit_type_key bigint [pk, increment]
+  visit_type text [not null, unique]
+}
+
+Table reporting.dim_diagnosis {
+  diagnosis_key bigint [pk, increment]
+  icd10_code text [not null, unique]
+  icd10_description text
+}
+
+Table reporting.dim_procedure {
+  procedure_key bigint [pk, increment]
+  cpt_code text [not null, unique]
+  cpt_description text
+}
+
+Table reporting.fact_encounter {
+  encounter_key bigint [pk, increment]
+  source_encounter_id integer [not null, unique]
+  source_patient_id integer
+  source_provider_id integer
+  source_department_id integer
+  source_specialty_id integer
+  patient_key bigint
+  provider_key bigint
+  specialty_key bigint
+  department_key bigint
+  visit_type_key bigint
+  admission_date_key integer
+  discharge_date_key integer
+  admission_date date
+  discharge_date date
+  admission_source text
+  discharge_disposition text
+  encounter_count integer [note: 'Normally 1 per source encounter']
+  Note: 'Grain: one row per source encounter. Original source IDs are retained even when dimension relationships cannot be resolved.'
+}
+
+Table reporting.fact_billing {
+  billing_key bigint [pk, increment]
+  source_billing_id integer [not null, unique]
+  source_encounter_id integer
+  specialty_key bigint
+  billed_date_key integer
+  charge_amount numeric
+  paid_amount numeric
+  payer_type text
+  payment_status text
+  billing_row_count integer [note: 'Normally 1 per source billing row']
+  unresolved_encounter boolean
+  Note: 'Grain: one row per source billing record. Preserve billing rows with unresolved encounter references.'
+}
+
+Table reporting.fact_diagnosis_procedure {
+  diagnosis_procedure_key bigint [pk, increment]
+  source_encounter_id integer [not null]
+  icd10_code text [not null]
+  cpt_code text [not null]
+  diagnosis_key bigint
+  procedure_key bigint
+  specialty_key bigint
+  admission_date_key integer
+  combination_count integer [note: 'Always 1 per distinct encounter-code combination']
+  Note: 'Grain: one row per distinct encounter, ICD-10 diagnosis code, and CPT procedure code. Unique on source_encounter_id + icd10_code + cpt_code. Source diagnosis and procedure row IDs are not the grain because duplicate diagnosis rows exist. Same encounter does not prove a clinical causal link.'
+}
+
+Ref: reporting.fact_encounter.patient_key > reporting.dim_patient.patient_key
+Ref: reporting.fact_encounter.provider_key > reporting.dim_provider.provider_key
+Ref: reporting.fact_encounter.specialty_key > reporting.dim_specialty.specialty_key
+Ref: reporting.fact_encounter.department_key > reporting.dim_department.department_key
+Ref: reporting.fact_encounter.visit_type_key > reporting.dim_visit_type.visit_type_key
+Ref: reporting.fact_encounter.admission_date_key > reporting.dim_date.date_key
+Ref: reporting.fact_encounter.discharge_date_key > reporting.dim_date.date_key
+
+Ref: reporting.fact_billing.specialty_key > reporting.dim_specialty.specialty_key
+Ref: reporting.fact_billing.billed_date_key > reporting.dim_date.date_key
+
+Ref: reporting.fact_diagnosis_procedure.diagnosis_key > reporting.dim_diagnosis.diagnosis_key
+Ref: reporting.fact_diagnosis_procedure.procedure_key > reporting.dim_procedure.procedure_key
+Ref: reporting.fact_diagnosis_procedure.specialty_key > reporting.dim_specialty.specialty_key
+Ref: reporting.fact_diagnosis_procedure.admission_date_key > reporting.dim_date.date_key

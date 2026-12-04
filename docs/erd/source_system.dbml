@@ -1,0 +1,97 @@
+
+Project healthtech_source_system {
+  database_type: 'PostgreSQL'
+  Note: 'Source-system ERD based on schema.sql. Relationships are logical references, not enforced foreign keys.'
+}
+
+Table clinical.specialties {
+  specialty_id integer [pk]
+  specialty_name text
+}
+
+Table clinical.departments {
+  department_id integer [pk]
+  department_name text
+  hospital_id integer
+  hospital_name text
+}
+
+Table clinical.providers {
+  provider_id integer [pk]
+  full_name text
+  specialty_id integer
+  department_id integer
+  npi text
+  active boolean
+  hired_at date
+}
+
+Table clinical.patients {
+  patient_id integer [pk]
+  first_name text
+  last_name text
+  date_of_birth date
+  sex text
+  city text
+  region text
+  registered_at date
+}
+
+Table clinical.encounters {
+  encounter_id integer [pk]
+  patient_id integer
+  provider_id integer
+  department_id integer
+  visit_type text
+  admission_date date
+  discharge_date date
+  admission_source text
+  discharge_disposition text
+  specialty_id integer
+}
+
+Table clinical.diagnoses {
+  diagnosis_id integer [pk]
+  encounter_id integer
+  icd10_code text
+  icd10_description text
+  is_primary boolean
+  diagnosed_at date
+}
+
+Table clinical.procedures {
+  procedure_id integer [pk]
+  encounter_id integer
+  cpt_code text
+  cpt_description text
+  performed_at date
+  provider_id integer
+}
+
+Table clinical.billing {
+  billing_id integer [pk]
+  encounter_id integer
+  charge_amount numeric
+  payer_type text
+  billed_at date
+  paid_amount numeric
+  payment_status text
+}
+
+// Logical relationships inferred from ID columns.
+// The PostgreSQL source schema does not enforce these foreign keys.
+
+Ref: clinical.providers.specialty_id > clinical.specialties.specialty_id
+Ref: clinical.providers.department_id > clinical.departments.department_id
+
+Ref: clinical.encounters.patient_id > clinical.patients.patient_id
+Ref: clinical.encounters.provider_id > clinical.providers.provider_id
+Ref: clinical.encounters.department_id > clinical.departments.department_id
+Ref: clinical.encounters.specialty_id > clinical.specialties.specialty_id
+
+Ref: clinical.diagnoses.encounter_id > clinical.encounters.encounter_id
+
+Ref: clinical.procedures.encounter_id > clinical.encounters.encounter_id
+Ref: clinical.procedures.provider_id > clinical.providers.provider_id
+
+Ref: clinical.billing.encounter_id > clinical.encounters.encounter_id

@@ -1,0 +1,281 @@
+{
+  "version": "4.0.0",
+  "darkMode": true,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "relationshipMode": "All",
+    "tablePositions": [
+      {
+        "name": "dim_date",
+        "schemaName": "reporting",
+        "x": 12,
+        "y": 12
+      },
+      {
+        "name": "dim_patient",
+        "schemaName": "reporting",
+        "x": 12,
+        "y": 314
+      },
+      {
+        "name": "dim_provider",
+        "schemaName": "reporting",
+        "x": 12,
+        "y": 616
+      },
+      {
+        "name": "dim_specialty",
+        "schemaName": "reporting",
+        "x": 12,
+        "y": 918
+      },
+      {
+        "name": "dim_department",
+        "schemaName": "reporting",
+        "x": 12,
+        "y": 1092
+      },
+      {
+        "name": "dim_visit_type",
+        "schemaName": "reporting",
+        "x": 12,
+        "y": 1522
+      },
+      {
+        "name": "dim_diagnosis",
+        "schemaName": "reporting",
+        "x": 12,
+        "y": 1664
+      },
+      {
+        "name": "dim_procedure",
+        "schemaName": "reporting",
+        "x": 12,
+        "y": 1838
+      },
+      {
+        "name": "fact_encounter",
+        "schemaName": "reporting",
+        "x": 680.33837890625,
+        "y": 442
+      },
+      {
+        "name": "fact_billing",
+        "schemaName": "reporting",
+        "x": 680.33837890625,
+        "y": 12
+      },
+      {
+        "name": "fact_diagnosis_procedure",
+        "schemaName": "reporting",
+        "x": 680.33837890625,
+        "y": 1096
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": [
+      {
+        "firstFieldNames": [
+          "patient_key"
+        ],
+        "firstTableName": "fact_encounter",
+        "firstSchemaName": "reporting",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "patient_key"
+        ],
+        "secondTableName": "dim_patient",
+        "secondSchemaName": "reporting",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "provider_key"
+        ],
+        "firstTableName": "fact_encounter",
+        "firstSchemaName": "reporting",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "provider_key"
+        ],
+        "secondTableName": "dim_provider",
+        "secondSchemaName": "reporting",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "specialty_key"
+        ],
+        "firstTableName": "fact_encounter",
+        "firstSchemaName": "reporting",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "specialty_key"
+        ],
+        "secondTableName": "dim_specialty",
+        "secondSchemaName": "reporting",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "department_key"
+        ],
+        "firstTableName": "fact_encounter",
+        "firstSchemaName": "reporting",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "department_key"
+        ],
+        "secondTableName": "dim_department",
+        "secondSchemaName": "reporting",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "visit_type_key"
+        ],
+        "firstTableName": "fact_encounter",
+        "firstSchemaName": "reporting",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "visit_type_key"
+        ],
+        "secondTableName": "dim_visit_type",
+        "secondSchemaName": "reporting",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "admission_date_key"
+        ],
+        "firstTableName": "fact_encounter",
+        "firstSchemaName": "reporting",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "date_key"
+        ],
+        "secondTableName": "dim_date",
+        "secondSchemaName": "reporting",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "discharge_date_key"
+        ],
+        "firstTableName": "fact_encounter",
+        "firstSchemaName": "reporting",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "date_key"
+        ],
+        "secondTableName": "dim_date",
+        "secondSchemaName": "reporting",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "specialty_key"
+        ],
+        "firstTableName": "fact_billing",
+        "firstSchemaName": "reporting",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "specialty_key"
+        ],
+        "secondTableName": "dim_specialty",
+        "secondSchemaName": "reporting",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "billed_date_key"
+        ],
+        "firstTableName": "fact_billing",
+        "firstSchemaName": "reporting",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "date_key"
+        ],
+        "secondTableName": "dim_date",
+        "secondSchemaName": "reporting",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "diagnosis_key"
+        ],
+        "firstTableName": "fact_diagnosis_procedure",
+        "firstSchemaName": "reporting",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "diagnosis_key"
+        ],
+        "secondTableName": "dim_diagnosis",
+        "secondSchemaName": "reporting",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "procedure_key"
+        ],
+        "firstTableName": "fact_diagnosis_procedure",
+        "firstSchemaName": "reporting",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "procedure_key"
+        ],
+        "secondTableName": "dim_procedure",
+        "secondSchemaName": "reporting",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "specialty_key"
+        ],
+        "firstTableName": "fact_diagnosis_procedure",
+        "firstSchemaName": "reporting",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "specialty_key"
+        ],
+        "secondTableName": "dim_specialty",
+        "secondSchemaName": "reporting",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "admission_date_key"
+        ],
+        "firstTableName": "fact_diagnosis_procedure",
+        "firstSchemaName": "reporting",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "date_key"
+        ],
+        "secondTableName": "dim_date",
+        "secondSchemaName": "reporting",
+        "secondRelation": "1",
+        "checkPoints": []
+      }
+    ],
+    "elementPositions": [],
+    "groupCollapseStates": [],
+    "linkPaths": []
+  },
+  "views": {}
+}

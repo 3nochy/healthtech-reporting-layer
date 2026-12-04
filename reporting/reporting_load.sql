@@ -5,20 +5,51 @@
 --
 -- Refresh behavior:
 -- 1. Begin a transaction.
--- 2. Remove existing reporting facts and dimensions in dependency order.
--- 3. Reload dimensions from source data.
--- 4. Reload facts while preserving unresolved source relationships.
--- 5. Commit only if every step succeeds.
+-- 2. Record provider-department changes observed since the prior successful refresh.
+-- 3. Remove existing reporting facts and dimensions in dependency order.
+-- 4. Reload dimensions from source data.
+-- 5. Reload facts while preserving unresolved source relationships.
+-- 6. Commit only if every step succeeds.
 --
 -- Important:
 -- - Never run this file against a database where reporting is not the
 --   intended target schema.
 -- - No clinical tables are modified.
 -- - Diagnosis/procedure combinations do not imply clinical causation.
+-- - Provider history stores observation intervals, not inferred HR effective dates.
 
 \set ON_ERROR_STOP on
 
 BEGIN;
+
+-- Retain each observed assignment and close the previous snapshot when it changes.
+UPDATE reporting.provider_department_history AS h
+SET observed_to = transaction_timestamp()
+WHERE h.observed_to IS NULL
+  AND NOT EXISTS (
+      SELECT 1
+      FROM clinical.providers AS p
+      WHERE p.provider_id = h.source_provider_id
+        AND p.department_id IS NOT DISTINCT FROM h.source_department_id
+  );
+
+INSERT INTO reporting.provider_department_history (
+    source_provider_id,
+    source_department_id,
+    observed_from
+)
+SELECT
+    p.provider_id,
+    p.department_id,
+    transaction_timestamp()
+FROM clinical.providers AS p
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM reporting.provider_department_history AS h
+    WHERE h.source_provider_id = p.provider_id
+      AND h.observed_to IS NULL
+      AND h.source_department_id IS NOT DISTINCT FROM p.department_id
+);
 
 -- Clear reporting facts first so their dimension references are removed.
 DELETE FROM reporting.fact_diagnosis_procedure;

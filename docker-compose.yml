@@ -12,6 +12,8 @@ services:
       - "127.0.0.1:5433:5432"
     volumes:
       - healthtech_pgdata:/var/lib/postgresql/data
+      - ./data:/project/data:ro
+    working_dir: /project
     cpus: 1.0
     mem_limit: 1g
     shm_size: 64mb

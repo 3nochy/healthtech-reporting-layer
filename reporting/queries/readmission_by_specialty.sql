@@ -24,22 +24,19 @@ WITH eligible_encounters AS (
 ),
 index_encounters AS (
     SELECT
-        e.*,
-        (subsequent.source_encounter_id IS NOT NULL)
+        e.source_encounter_id,
+        e.specialty_key,
+        BOOL_OR(subsequent.source_encounter_id IS NOT NULL)
             AS readmitted_within_30_days
     FROM eligible_encounters AS e
-    LEFT JOIN LATERAL (
-        SELECT f.source_encounter_id
-        FROM reporting.fact_encounter AS f
-        WHERE f.patient_key IS NOT NULL
-          AND f.source_patient_id = e.source_patient_id
-          AND f.admission_date > e.discharge_date
-          AND f.admission_date <= e.discharge_date + 30
-          AND f.source_encounter_id <> e.source_encounter_id
-          AND f.discharge_date IS NOT NULL
-          AND f.discharge_date >= f.admission_date
-        LIMIT 1
-    ) AS subsequent ON TRUE
+    LEFT JOIN eligible_encounters AS subsequent
+        ON subsequent.source_patient_id = e.source_patient_id
+       AND subsequent.source_encounter_id <> e.source_encounter_id
+       AND subsequent.admission_date > e.discharge_date
+       AND subsequent.admission_date <= e.discharge_date + 30
+    GROUP BY
+        e.source_encounter_id,
+        e.specialty_key
 )
 SELECT
     s.specialty_name,

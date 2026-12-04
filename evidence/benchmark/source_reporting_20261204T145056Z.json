@@ -1,0 +1,989 @@
+{
+  "generated_utc": "2026-12-04T14:50:56.468750+00:00",
+  "method": {
+    "initial_run": "After restarting the selected PostgreSQL service; shared buffers cleared, but OS filesystem cache not verified cold.",
+    "warm_runs": 3,
+    "read_only": true,
+    "readmission_source_query": "Independent set-based reference, semantically aligned with the baseline; the 53-minute correlated query was not rerun."
+  },
+  "records": [
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "monthly_encounters",
+      "postgres_reported_ms": 357.244,
+      "client_elapsed_ms": 673.05,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:48:55.917179+00:00",
+      "run_type": "PostgreSQL-buffer-cold after service restart"
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "monthly_encounters",
+      "postgres_reported_ms": 371.117,
+      "client_elapsed_ms": 663.999,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:48:56.583511+00:00",
+      "run_type": "warm",
+      "warm_run_number": 1
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "monthly_encounters",
+      "postgres_reported_ms": 345.835,
+      "client_elapsed_ms": 629.614,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:48:57.215296+00:00",
+      "run_type": "warm",
+      "warm_run_number": 2
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "monthly_encounters",
+      "postgres_reported_ms": 338.334,
+      "client_elapsed_ms": 635.822,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:48:57.854985+00:00",
+      "run_type": "warm",
+      "warm_run_number": 3
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "diagnosis_procedure_combinations",
+      "postgres_reported_ms": 1532.921,
+      "client_elapsed_ms": 1879.927,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:01.725093+00:00",
+      "run_type": "PostgreSQL-buffer-cold after service restart"
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "diagnosis_procedure_combinations",
+      "postgres_reported_ms": 1347.321,
+      "client_elapsed_ms": 1633.508,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:03.360979+00:00",
+      "run_type": "warm",
+      "warm_run_number": 1
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "diagnosis_procedure_combinations",
+      "postgres_reported_ms": 1549.2,
+      "client_elapsed_ms": 1867.662,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:05.231348+00:00",
+      "run_type": "warm",
+      "warm_run_number": 2
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "diagnosis_procedure_combinations",
+      "postgres_reported_ms": 1430.414,
+      "client_elapsed_ms": 1759.369,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:06.993199+00:00",
+      "run_type": "warm",
+      "warm_run_number": 3
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "readmission_by_specialty",
+      "postgres_reported_ms": 695.509,
+      "client_elapsed_ms": 1023.877,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:09.270753+00:00",
+      "run_type": "PostgreSQL-buffer-cold after service restart"
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "readmission_by_specialty",
+      "postgres_reported_ms": 615.961,
+      "client_elapsed_ms": 899.612,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:10.172870+00:00",
+      "run_type": "warm",
+      "warm_run_number": 1
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "readmission_by_specialty",
+      "postgres_reported_ms": 606.369,
+      "client_elapsed_ms": 881.585,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:11.056716+00:00",
+      "run_type": "warm",
+      "warm_run_number": 2
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "readmission_by_specialty",
+      "postgres_reported_ms": 621.188,
+      "client_elapsed_ms": 910.179,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:11.968918+00:00",
+      "run_type": "warm",
+      "warm_run_number": 3
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "billing_revenue_by_specialty",
+      "postgres_reported_ms": 487.004,
+      "client_elapsed_ms": 775.066,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:13.876777+00:00",
+      "run_type": "PostgreSQL-buffer-cold after service restart"
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "billing_revenue_by_specialty",
+      "postgres_reported_ms": 368.804,
+      "client_elapsed_ms": 662.932,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:14.542528+00:00",
+      "run_type": "warm",
+      "warm_run_number": 1
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "billing_revenue_by_specialty",
+      "postgres_reported_ms": 483.347,
+      "client_elapsed_ms": 785.021,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:15.330391+00:00",
+      "run_type": "warm",
+      "warm_run_number": 2
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "billing_revenue_by_specialty",
+      "postgres_reported_ms": 395.984,
+      "client_elapsed_ms": 712.724,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:16.045849+00:00",
+      "run_type": "warm",
+      "warm_run_number": 3
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "monthly_encounters",
+      "postgres_reported_ms": 657.442,
+      "client_elapsed_ms": 989.576,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:18.121197+00:00",
+      "run_type": "PostgreSQL-buffer-cold after service restart"
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "monthly_encounters",
+      "postgres_reported_ms": 434.397,
+      "client_elapsed_ms": 743.238,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:18.866829+00:00",
+      "run_type": "warm",
+      "warm_run_number": 1
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "monthly_encounters",
+      "postgres_reported_ms": 395.915,
+      "client_elapsed_ms": 691.695,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:19.561398+00:00",
+      "run_type": "warm",
+      "warm_run_number": 2
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "monthly_encounters",
+      "postgres_reported_ms": 461.518,
+      "client_elapsed_ms": 747.436,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:20.311342+00:00",
+      "run_type": "warm",
+      "warm_run_number": 3
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "diagnosis_procedure_combinations",
+      "postgres_reported_ms": 730.3,
+      "client_elapsed_ms": 1036.577,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:22.511416+00:00",
+      "run_type": "PostgreSQL-buffer-cold after service restart"
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "diagnosis_procedure_combinations",
+      "postgres_reported_ms": 557.498,
+      "client_elapsed_ms": 835.071,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:23.348889+00:00",
+      "run_type": "warm",
+      "warm_run_number": 1
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "diagnosis_procedure_combinations",
+      "postgres_reported_ms": 582.441,
+      "client_elapsed_ms": 870.663,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:24.221875+00:00",
+      "run_type": "warm",
+      "warm_run_number": 2
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "diagnosis_procedure_combinations",
+      "postgres_reported_ms": 593.282,
+      "client_elapsed_ms": 892.831,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:25.116913+00:00",
+      "run_type": "warm",
+      "warm_run_number": 3
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "readmission_by_specialty",
+      "postgres_reported_ms": 565.512,
+      "client_elapsed_ms": 866.011,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:27.139007+00:00",
+      "run_type": "PostgreSQL-buffer-cold after service restart"
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "readmission_by_specialty",
+      "postgres_reported_ms": 582.126,
+      "client_elapsed_ms": 902.589,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:28.044348+00:00",
+      "run_type": "warm",
+      "warm_run_number": 1
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "readmission_by_specialty",
+      "postgres_reported_ms": 613.877,
+      "client_elapsed_ms": 913.106,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:28.959606+00:00",
+      "run_type": "warm",
+      "warm_run_number": 2
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "readmission_by_specialty",
+      "postgres_reported_ms": 637.238,
+      "client_elapsed_ms": 980.721,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:29.943137+00:00",
+      "run_type": "warm",
+      "warm_run_number": 3
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "billing_revenue_by_specialty",
+      "postgres_reported_ms": 582.952,
+      "client_elapsed_ms": 900.967,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:32.074301+00:00",
+      "run_type": "PostgreSQL-buffer-cold after service restart"
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "billing_revenue_by_specialty",
+      "postgres_reported_ms": 338.597,
+      "client_elapsed_ms": 653.84,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:32.730791+00:00",
+      "run_type": "warm",
+      "warm_run_number": 1
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "billing_revenue_by_specialty",
+      "postgres_reported_ms": 335.295,
+      "client_elapsed_ms": 642.476,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:33.375690+00:00",
+      "run_type": "warm",
+      "warm_run_number": 2
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "billing_revenue_by_specialty",
+      "postgres_reported_ms": 340.13,
+      "client_elapsed_ms": 646.661,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:34.024842+00:00",
+      "run_type": "warm",
+      "warm_run_number": 3
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "monthly_encounters",
+      "postgres_reported_ms": 1462.578,
+      "client_elapsed_ms": 1791.124,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:37.126099+00:00",
+      "run_type": "PostgreSQL-buffer-cold after service restart"
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "monthly_encounters",
+      "postgres_reported_ms": 1320.676,
+      "client_elapsed_ms": 1671.574,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:38.800381+00:00",
+      "run_type": "warm",
+      "warm_run_number": 1
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "monthly_encounters",
+      "postgres_reported_ms": 1284.479,
+      "client_elapsed_ms": 1587.005,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:40.389944+00:00",
+      "run_type": "warm",
+      "warm_run_number": 2
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "monthly_encounters",
+      "postgres_reported_ms": 1168.117,
+      "client_elapsed_ms": 1457.759,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:41.850318+00:00",
+      "run_type": "warm",
+      "warm_run_number": 3
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "diagnosis_procedure_combinations",
+      "postgres_reported_ms": 3513.563,
+      "client_elapsed_ms": 3810.108,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:46.782008+00:00",
+      "run_type": "PostgreSQL-buffer-cold after service restart"
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "diagnosis_procedure_combinations",
+      "postgres_reported_ms": 2827.53,
+      "client_elapsed_ms": 3103.562,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:49.885637+00:00",
+      "run_type": "warm",
+      "warm_run_number": 1
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "diagnosis_procedure_combinations",
+      "postgres_reported_ms": 2777.346,
+      "client_elapsed_ms": 3086.936,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:52.974387+00:00",
+      "run_type": "warm",
+      "warm_run_number": 2
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "diagnosis_procedure_combinations",
+      "postgres_reported_ms": 2736.309,
+      "client_elapsed_ms": 3037.219,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:56.014787+00:00",
+      "run_type": "warm",
+      "warm_run_number": 3
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "readmission_by_specialty",
+      "postgres_reported_ms": 2480.13,
+      "client_elapsed_ms": 2806.993,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:49:59.879552+00:00",
+      "run_type": "PostgreSQL-buffer-cold after service restart"
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "readmission_by_specialty",
+      "postgres_reported_ms": 2484.706,
+      "client_elapsed_ms": 2789.322,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:02.671410+00:00",
+      "run_type": "warm",
+      "warm_run_number": 1
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "readmission_by_specialty",
+      "postgres_reported_ms": 2641.919,
+      "client_elapsed_ms": 2935.67,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:05.609385+00:00",
+      "run_type": "warm",
+      "warm_run_number": 2
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "readmission_by_specialty",
+      "postgres_reported_ms": 2522.978,
+      "client_elapsed_ms": 2812.883,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:08.424902+00:00",
+      "run_type": "warm",
+      "warm_run_number": 3
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "billing_revenue_by_specialty",
+      "postgres_reported_ms": 2700.0,
+      "client_elapsed_ms": 3036.692,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:12.600918+00:00",
+      "run_type": "PostgreSQL-buffer-cold after service restart"
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "billing_revenue_by_specialty",
+      "postgres_reported_ms": 2056.853,
+      "client_elapsed_ms": 2331.244,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:14.934201+00:00",
+      "run_type": "warm",
+      "warm_run_number": 1
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "billing_revenue_by_specialty",
+      "postgres_reported_ms": 2080.301,
+      "client_elapsed_ms": 2457.501,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:17.391517+00:00",
+      "run_type": "warm",
+      "warm_run_number": 2
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "billing_revenue_by_specialty",
+      "postgres_reported_ms": 1849.157,
+      "client_elapsed_ms": 2122.54,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:19.516325+00:00",
+      "run_type": "warm",
+      "warm_run_number": 3
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "monthly_encounters",
+      "postgres_reported_ms": 1681.784,
+      "client_elapsed_ms": 1964.847,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:22.609178+00:00",
+      "run_type": "PostgreSQL-buffer-cold after service restart"
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "monthly_encounters",
+      "postgres_reported_ms": 1148.391,
+      "client_elapsed_ms": 1416.883,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:24.028687+00:00",
+      "run_type": "warm",
+      "warm_run_number": 1
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "monthly_encounters",
+      "postgres_reported_ms": 1668.548,
+      "client_elapsed_ms": 1949.863,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:25.980482+00:00",
+      "run_type": "warm",
+      "warm_run_number": 2
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "monthly_encounters",
+      "postgres_reported_ms": 1434.611,
+      "client_elapsed_ms": 1844.411,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:27.828460+00:00",
+      "run_type": "warm",
+      "warm_run_number": 3
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "diagnosis_procedure_combinations",
+      "postgres_reported_ms": 2312.05,
+      "client_elapsed_ms": 2639.027,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:31.774331+00:00",
+      "run_type": "PostgreSQL-buffer-cold after service restart"
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "diagnosis_procedure_combinations",
+      "postgres_reported_ms": 1784.675,
+      "client_elapsed_ms": 2066.828,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:33.843431+00:00",
+      "run_type": "warm",
+      "warm_run_number": 1
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "diagnosis_procedure_combinations",
+      "postgres_reported_ms": 1860.759,
+      "client_elapsed_ms": 2159.358,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:36.005886+00:00",
+      "run_type": "warm",
+      "warm_run_number": 2
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "diagnosis_procedure_combinations",
+      "postgres_reported_ms": 1737.95,
+      "client_elapsed_ms": 2022.356,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:38.030858+00:00",
+      "run_type": "warm",
+      "warm_run_number": 3
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "readmission_by_specialty",
+      "postgres_reported_ms": 2223.121,
+      "client_elapsed_ms": 2534.117,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:41.704051+00:00",
+      "run_type": "PostgreSQL-buffer-cold after service restart"
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "readmission_by_specialty",
+      "postgres_reported_ms": 2223.901,
+      "client_elapsed_ms": 2532.268,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:44.239061+00:00",
+      "run_type": "warm",
+      "warm_run_number": 1
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "readmission_by_specialty",
+      "postgres_reported_ms": 2280.309,
+      "client_elapsed_ms": 2555.309,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:46.796997+00:00",
+      "run_type": "warm",
+      "warm_run_number": 2
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "readmission_by_specialty",
+      "postgres_reported_ms": 2343.972,
+      "client_elapsed_ms": 2629.07,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:49.425393+00:00",
+      "run_type": "warm",
+      "warm_run_number": 3
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "billing_revenue_by_specialty",
+      "postgres_reported_ms": 1434.806,
+      "client_elapsed_ms": 1729.391,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:52.307196+00:00",
+      "run_type": "PostgreSQL-buffer-cold after service restart"
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "billing_revenue_by_specialty",
+      "postgres_reported_ms": 1006.197,
+      "client_elapsed_ms": 1292.783,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:53.602618+00:00",
+      "run_type": "warm",
+      "warm_run_number": 1
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "billing_revenue_by_specialty",
+      "postgres_reported_ms": 1007.563,
+      "client_elapsed_ms": 1297.593,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:54.902708+00:00",
+      "run_type": "warm",
+      "warm_run_number": 2
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "billing_revenue_by_specialty",
+      "postgres_reported_ms": 1144.522,
+      "client_elapsed_ms": 1560.413,
+      "exit_code": 0,
+      "timestamp_utc": "2026-12-04T14:50:56.466244+00:00",
+      "run_type": "warm",
+      "warm_run_number": 3
+    }
+  ],
+  "summary": [
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "monthly_encounters",
+      "initial_ms": 357.244,
+      "warm_runs": 3,
+      "warm_median_ms": 345.835,
+      "warm_ms": [
+        371.117,
+        345.835,
+        338.334
+      ]
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "diagnosis_procedure_combinations",
+      "initial_ms": 1532.921,
+      "warm_runs": 3,
+      "warm_median_ms": 1430.414,
+      "warm_ms": [
+        1347.321,
+        1549.2,
+        1430.414
+      ]
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "readmission_by_specialty",
+      "initial_ms": 695.509,
+      "warm_runs": 3,
+      "warm_median_ms": 615.961,
+      "warm_ms": [
+        615.961,
+        606.369,
+        621.188
+      ]
+    },
+    {
+      "layer": "clinical source",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "billing_revenue_by_specialty",
+      "initial_ms": 487.004,
+      "warm_runs": 3,
+      "warm_median_ms": 395.984,
+      "warm_ms": [
+        368.804,
+        483.347,
+        395.984
+      ]
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "monthly_encounters",
+      "initial_ms": 657.442,
+      "warm_runs": 3,
+      "warm_median_ms": 434.397,
+      "warm_ms": [
+        434.397,
+        395.915,
+        461.518
+      ]
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "diagnosis_procedure_combinations",
+      "initial_ms": 730.3,
+      "warm_runs": 3,
+      "warm_median_ms": 582.441,
+      "warm_ms": [
+        557.498,
+        582.441,
+        593.282
+      ]
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "readmission_by_specialty",
+      "initial_ms": 565.512,
+      "warm_runs": 3,
+      "warm_median_ms": 613.877,
+      "warm_ms": [
+        582.126,
+        613.877,
+        637.238
+      ]
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "1x",
+      "database": "healthtech",
+      "query": "billing_revenue_by_specialty",
+      "initial_ms": 582.952,
+      "warm_runs": 3,
+      "warm_median_ms": 338.597,
+      "warm_ms": [
+        338.597,
+        335.295,
+        340.13
+      ]
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "monthly_encounters",
+      "initial_ms": 1462.578,
+      "warm_runs": 3,
+      "warm_median_ms": 1284.479,
+      "warm_ms": [
+        1320.676,
+        1284.479,
+        1168.117
+      ]
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "diagnosis_procedure_combinations",
+      "initial_ms": 3513.563,
+      "warm_runs": 3,
+      "warm_median_ms": 2777.346,
+      "warm_ms": [
+        2827.53,
+        2777.346,
+        2736.309
+      ]
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "readmission_by_specialty",
+      "initial_ms": 2480.13,
+      "warm_runs": 3,
+      "warm_median_ms": 2522.978,
+      "warm_ms": [
+        2484.706,
+        2641.919,
+        2522.978
+      ]
+    },
+    {
+      "layer": "clinical source",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "billing_revenue_by_specialty",
+      "initial_ms": 2700.0,
+      "warm_runs": 3,
+      "warm_median_ms": 2056.853,
+      "warm_ms": [
+        2056.853,
+        2080.301,
+        1849.157
+      ]
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "monthly_encounters",
+      "initial_ms": 1681.784,
+      "warm_runs": 3,
+      "warm_median_ms": 1434.611,
+      "warm_ms": [
+        1148.391,
+        1668.548,
+        1434.611
+      ]
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "diagnosis_procedure_combinations",
+      "initial_ms": 2312.05,
+      "warm_runs": 3,
+      "warm_median_ms": 1784.675,
+      "warm_ms": [
+        1784.675,
+        1860.759,
+        1737.95
+      ]
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "readmission_by_specialty",
+      "initial_ms": 2223.121,
+      "warm_runs": 3,
+      "warm_median_ms": 2280.309,
+      "warm_ms": [
+        2223.901,
+        2280.309,
+        2343.972
+      ]
+    },
+    {
+      "layer": "reporting layer",
+      "scale": "3x",
+      "database": "healthtech_scale",
+      "query": "billing_revenue_by_specialty",
+      "initial_ms": 1434.806,
+      "warm_runs": 3,
+      "warm_median_ms": 1007.563,
+      "warm_ms": [
+        1006.197,
+        1007.563,
+        1144.522
+      ]
+    }
+  ]
+}

@@ -48,6 +48,15 @@ Table reporting.dim_department {
   Note: 'Department recorded on the source encounter. Does not imply a verified provider assignment history.'
 }
 
+Table reporting.provider_department_history {
+  history_key bigint [pk, increment]
+  source_provider_id integer [not null]
+  source_department_id integer
+  observed_from timestamptz [not null]
+  observed_to timestamptz
+  Note: 'Observed assignments from successful refreshes onward. Observation intervals are not verified HR effective dates; no foreign key is used so snapshots survive source-provider removal.'
+}
+
 Table reporting.dim_visit_type {
   visit_type_key bigint [pk, increment]
   visit_type text [not null, unique]

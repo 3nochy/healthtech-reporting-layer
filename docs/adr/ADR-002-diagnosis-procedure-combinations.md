@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-04
-- **Decision owner:** Project author (data engineering)
+- **Decision owner:** Enoch Kumi Asamoah (project author)
 
 ## Context
 

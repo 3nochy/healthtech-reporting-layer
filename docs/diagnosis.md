@@ -57,7 +57,7 @@ Encounter counts and distinct patient counts measure different things. An encoun
 
 **SQL:** `baseline/monthly_encounters.sql`
 
-**Evidence:** `evidence/baseline/monthly_encounters.txt`
+**Evidence:** `evidence/answers/answer_monthly_specialty_volume.txt`
 
 ### Business Question 2: Diagnosis and Procedure Combinations
 
@@ -69,7 +69,7 @@ These results describe code co-occurrence within an encounter. They do not estab
 
 **SQL:** `baseline/diagnosis_procedure_combinations.sql`
 
-**Evidence:** `evidence/baseline/diagnosis_procedure_combinations.txt`
+**Evidence:** `evidence/answers/answer_diagnosis_procedure_pairs.txt`
 
 ### Business Question 3: Thirty-Day Readmission Reporting
 
@@ -78,6 +78,8 @@ The baseline query calculates an encounter-based thirty-day readmission rate by 
 A subsequent encounter qualifies when the same patient is admitted after the index discharge and within thirty days of that discharge.
 
 The query completed successfully with SQL exit code `0`. Its measured execution time was 3,193,712.662 ms, equivalent to 53 minutes and 13.713 seconds.
+
+**Captured source output and timing:** `evidence/baseline/readmission_by_specialty.txt`
 
 The query returned twelve specialties, with 137,848 eligible index encounters and 33,035 readmitted index encounters in total. The weighted rate across the returned specialties is approximately 23.97%.
 
@@ -108,15 +110,15 @@ The baseline measures whether an eligible encounter is followed by another quali
 - **Specialty attribution:** The baseline attributes the result to the index encounter's recorded specialty. Confirm that this is the intended business rule.
 - **Patient eligibility:** An index encounter must have a resolvable patient record. A non-null patient ID alone does not establish a valid patient relationship.
 - **Date eligibility:** Index encounters with missing or invalid admission or discharge dates are excluded.
-- **Subsequent encounter validity:** Define how encounters with unresolved patient references or invalid dates should be handled.
+- **Subsequent encounter validity:** A qualifying follow-up must satisfy the source baseline's eligibility rules, including a resolvable patient relationship and valid admission and discharge dates. The reporting query retains these checks. An exploratory reporting-layer check identified 223 follow-up candidates with invalid discharge dates that otherwise met the patient and admission-window conditions. These candidates are excluded under the baseline definition; the count represents candidate follow-up rows, not necessarily distinct index encounters.
 
 Until these decisions are confirmed, the result is best described as an **encounter-based thirty-day subsequent-encounter rate**. The definition should be finalized and versioned before the metric is used for clinical quality comparisons.
 
-The 53-minute runtime demonstrates a substantial performance problem in the current source-query workload. The reporting layer should be benchmarked against this baseline without changing the metric definition silently.
+The first reporting-layer run returned the same twelve specialty results in 443.583 ms. Later repeated benchmarks used an independent set-based source reference rather than rerunning the 53-minute correlated query; see Section 6.1 for both comparisons and their limits.
 
 **SQL:** `baseline/readmission_by_specialty.sql`
 
-**Evidence:** `evidence/baseline/readmission_by_specialty.txt`
+**Evidence:** `evidence/answers/answer_readmission_rates_by_specialty.txt`
 
 ### Business Question 4: Billing Charges and Payments by Specialty
 
@@ -124,13 +126,13 @@ The query aggregates charges and payments by billing month and the specialty ass
 
 The captured output contains 312 result rows, and the query completed in 431.143 ms.
 
-The source contains billing rows with unresolved encounter relationships, payments greater than charges, and negative charges. The aggregation should not be treated as a complete financial reconciliation until these issues are understood.
+The source contains billing rows with unresolved encounter relationships, payments greater than charges, and negative charges. The supplied schema has no currency code, so totals remain in unqualified source units. The aggregation should not be treated as a complete financial reconciliation or audited revenue until these issues and the accounting semantics are understood.
 
-The billing metric also requires careful interpretation: counting distinct non-null encounter IDs is not equivalent to counting distinct valid linked encounters. The original baseline should be preserved for performance comparison, while any corrected metric should be documented separately.
+The baseline and reporting metric count distinct resolvable encounter IDs for each billing group. Unresolved billing rows remain in charge and payment totals but do not inflate the linked-encounter count. A saved reconciliation compares all 312 groups and separately quantifies billing rows without a known encounter.
 
 **SQL:** `baseline/billing_revenue_by_specialty.sql`
 
-**Evidence:** `evidence/baseline/billing_revenue_by_specialty.txt`
+**Evidence:** `evidence/answers/answer_monthly_billing_charges_and_payments_by_specialty.txt`
 
 ## 4. Risk-Ranked Source Data Findings
 
@@ -148,7 +150,7 @@ The findings below are ranked by reporting risk and business impact. Their numbe
 
 **Recommendation:** Preserve recorded encounter attribution and represent missing values explicitly. Only use provider-derived attribution where the business definition permits it, with its provenance and limitations documented.
 
-**Evidence:** `evidence/diagnosis/department_attribution_checks.txt`
+**Evidence:** `evidence/diagnosis/department_attribution_checks.log`
 
 ### Finding 2: Billing Amount Anomalies
 
@@ -162,7 +164,7 @@ The findings below are ranked by reporting risk and business impact. Their numbe
 
 **Recommendation:** Preserve original values, flag affected records, and obtain accounting rules or transaction-level confirmation before adjusting or excluding them.
 
-**Evidence:** `evidence/diagnosis/source_quality_checks.txt`
+**Evidence:** `evidence/diagnosis/source_quality_checks.log`
 
 ### Finding 3: Billing Records Without Valid Encounter Relationships
 
@@ -176,7 +178,7 @@ The findings below are ranked by reporting risk and business impact. Their numbe
 
 **Recommendation:** Keep unresolved records visible in an unknown or unattributed category. Define how they contribute to financial totals and linked-encounter metrics without inventing relationships.
 
-**Evidence:** `evidence/diagnosis/source_quality_checks.txt`
+**Evidence:** `evidence/diagnosis/source_quality_checks.log`
 
 ### Finding 4: Encounter Date Inconsistencies
 
@@ -190,7 +192,7 @@ The findings below are ranked by reporting risk and business impact. Their numbe
 
 **Recommendation:** Apply an explicit eligibility rule, document the denominator, and report exclusions. Do not silently repair dates or interpret an invalid timeline as a valid readmission interval.
 
-**Evidence:** `evidence/diagnosis/source_quality_checks.txt`
+**Evidence:** `evidence/diagnosis/source_quality_checks.log`
 
 ### Finding 5: Provider and Encounter Attribution Conflicts
 
@@ -204,7 +206,7 @@ The findings below are ranked by reporting risk and business impact. Their numbe
 
 **Recommendation:** Prefer encounter-recorded specialty for encounter-based reporting. Do not overwrite historical encounter attribution with current provider attributes. Preserve discrepancies for review.
 
-**Evidence:** `evidence/diagnosis/department_conflict_analysis.txt`
+**Evidence:** `evidence/diagnosis/department_conflict_analysis.log`
 
 ### Finding 6: Missing Provider References
 
@@ -218,7 +220,7 @@ The findings below are ranked by reporting risk and business impact. Their numbe
 
 **Recommendation:** Retain these encounters, expose the unresolved provider relationship, and seek source-system correction where appropriate.
 
-**Evidence:** `evidence/diagnosis/source_quality_checks.txt`
+**Evidence:** `evidence/diagnosis/source_quality_checks.log`
 
 ### Finding 7: Missing Patient References
 
@@ -232,7 +234,7 @@ The findings below are ranked by reporting risk and business impact. Their numbe
 
 **Recommendation:** Distinguish a present patient ID from a successfully resolved patient record. Apply explicit rules for patient-dependent metrics and report exclusions where relevant.
 
-**Evidence:** `evidence/diagnosis/source_quality_checks.txt`
+**Evidence:** `evidence/diagnosis/source_quality_checks.log`
 
 ### Finding 8: Billing Metric Definition Requires Precision
 
@@ -244,9 +246,9 @@ The findings below are ranked by reporting risk and business impact. Their numbe
 
 **Impact:** A metric labelled as linked encounters could overstate valid relationships if unresolved IDs are included.
 
-**Recommendation:** Define linked encounters using validated relationships. Preserve the original baseline for fair comparison and document any corrected metric separately.
+**Recommendation:** Define linked encounters using validated relationships. The current baseline and reporting queries count only distinct encounter IDs that resolve to source encounters; unmatched billing rows remain in amount totals and are documented separately.
 
-**Evidence:** `baseline/billing_revenue_by_specialty.sql` and `evidence/diagnosis/source_quality_checks.txt`
+**Evidence:** `baseline/billing_revenue_by_specialty.sql` and `evidence/diagnosis/source_quality_checks.log`
 
 ### Finding 9: Diagnosis and Procedure Co-Occurrence Must Be Interpreted Carefully
 
@@ -291,26 +293,30 @@ The findings establish the following requirements for the reporting layer:
 
 ### 6.1 Reporting-Layer Validation and Paired Performance Comparison
 
-The reporting layer was populated from the clinical source and its four business queries were executed. Saved source and reporting outputs were compared using the same business definitions.
+The reporting layer resides in a separate schema in the local PostgreSQL database and reads the clinical source directly. A subsequent review confirmed that follow-up encounters must meet the same eligibility rules as the source baseline, including valid admission and discharge dates. The current reporting query retains those conditions. A set-based source reference and the current reporting result match for all 12 specialties. Current source/reporting reconciliation at 1× and 3× is summarized in `evidence/validation/query_reconciliation.md`. A prior readmission comparison reported a higher count with the same eligible denominator. Its raw output is not retained, and its query version and data snapshot were not recorded, so treat it as an unverified historical discrepancy.
 
-| Business question | Source runtime | Reporting runtime | Validation |
-|---|---:|---:|---|
-| Monthly encounters and distinct patients | 366.054 ms | 379.898 ms | 864 groups; no differences |
-| Diagnosis and procedure combinations | 1,580.914 ms | 742.592 ms | 555 rows; exact match |
-| Thirty-day readmission by specialty | 3,193,712.662 ms | 443.583 ms | 12 specialties; exact match |
-| Billing charges and payments by specialty | 472.440 ms | 436.322 ms | 312 rows; exact match |
+The initial single-run timings for all four questions are also recorded below. These were taken against the supplied source extract and the first reporting-layer run, before the later repeated 1×/3× benchmark.
 
-These timings are the latest captured paired runs. They supersede earlier timing figures for this particular comparison, but the original baseline records remain preserved. The readmission baseline was not rerun because its recorded execution took over 53 minutes.
+| Business question | Initial source query | First reporting-layer query |
+|---|---:|---:|
+| Monthly encounters and distinct patients | 382.837 ms | 379.898 ms |
+| Diagnosis/procedure combinations | 1,224.095 ms | 742.592 ms |
+| Thirty-day readmission | 53 min 13.713 sec | 443.583 ms |
+| Billing charges and payments | 431.143 ms | 436.322 ms |
 
-The saved output comparisons found no result differences for any of the four questions. The readmission comparison also confirmed 137,848 eligible index encounters and 33,035 readmitted index encounters in both layers.
+These are one-run historical measurements, not medians. The initial readmission source output is retained in `evidence/baseline/readmission_by_specialty.txt`; its first reporting output and exact reconciliation are in `evidence/reporting/readmission_reporting.txt` and `evidence/reporting/readmission_validation.txt`. The original source and reporting outputs for the other questions remain in commit `341c688` (`Validate reporting results against baseline`); the source timings are also listed in Section 3.
 
-The paired timings are individual observations, not formal cold-cache or warm-cache benchmarks. Execution time can vary with cache state, system load, and query planning. The monthly encounter query was slightly slower in this run; the other three reporting queries were faster. The observed readmission improvement is substantial, but repeated controlled benchmarks are required before generalizing the performance result.
+Current paired source and reporting measurements at 1× and 3× are documented in `docs/measurement_report.md`; the run includes one PostgreSQL-buffer-cold execution and three warm runs per query. The original correlated readmission baseline was not rerun because it previously took more than 53 minutes. The paired source readmission timing uses the independent set-based reference query with the same eligibility rules.
+
+The independent current source reference and reporting query both return 137,848 eligible index encounters and 33,035 readmitted index encounters, with exact row-level equality across all 12 specialties. The independent query materializes eligible encounters and uses a set-based self-join, avoiding the original baseline's repeated correlated scan. An earlier comparison was reported as returning 33,179 readmitted encounters, but its raw output is not retained and its run provenance is unavailable. The original correlated baseline was not rerun because it previously took over 53 minutes.
+
+Current source and reporting results include one PostgreSQL-buffer-cold run and three warm runs at both scales. The operating-system filesystem cache was not verified cold. These results do not establish production capacity or a service-level guarantee.
 
 The reporting layer preserves unresolved relationships instead of silently repairing source data. Readmission eligibility, recorded specialty attribution, billing treatment, and diagnosis/procedure co-occurrence remain subject to the definitions and limitations documented above.
 
 **Reporting SQL:** `reporting/queries/`
 
-**Comparison evidence:** `evidence/reporting/monthly_encounters_baseline.txt`, `evidence/reporting/monthly_encounters_reporting.txt`, `evidence/reporting/diagnosis_procedure_baseline.txt`, `evidence/reporting/diagnosis_procedure_reporting.txt`, `evidence/reporting/readmission_validation.txt`, `evidence/reporting/billing_baseline.txt`, and `evidence/reporting/billing_reporting.txt`.
+**Current comparison evidence:** `evidence/validation/query_reconciliation.md` and the source/reporting result tables in `evidence/answers/`.
 
 ## 7. Evidence Register
 
@@ -325,24 +331,23 @@ The reporting layer preserves unresolved relationships instead of silently repai
 | `baseline/readmission_by_specialty.sql` | Business Question 3 baseline |
 | `baseline/billing_revenue_by_specialty.sql` | Business Question 4 baseline |
 | `evidence/diagnosis/` | Captured diagnostic outputs |
-| `evidence/baseline/` | Captured baseline outputs |
+| `evidence/answers/` | Final source and reporting answers at 1× and 3× |
 | `reporting/reporting_schema.sql` | Reporting-layer table definitions |
 | `reporting/reporting_load.sql` | Transactional reporting refresh and reconciliation checks |
 | `reporting/queries/` | Four reporting-layer business queries |
 | `docs/erd/reporting_layer.dbml` | Reporting-layer dimensional model |
-| `evidence/reporting/` | Reporting outputs, paired query results, and readmission validation |
-| `evidence/reporting_load_output.txt` | Captured reporting refresh output |
+| `evidence/validation/` | Concise current source/reporting reconciliation |
+| `evidence/validation/refresh_validation.md` | Reporting refresh and scheduler validation |
 
-## 8. Outstanding Work Before Final Submission
+## 8. Remaining Decisions and Limits
 
-The following items remain open before final submission:
-
-- Complete formal cold-cache and warm-cache benchmark runs.
-- Run and record benchmarks at the required increased data scale.
-- Complete and review the architecture decision records, including fact grain, diagnosis/procedure relationships, pre-computation, and provider department history.
-- Complete the NoSQL suitability memo and the client recommendation memo for Dr. Efua Mensah.
-- Finalize and validate the built improvement beyond the core reporting-layer requirements.
-- Run repository checks and confirm that documentation, ERDs, and evidence agree.
+- Confirm the business definitions for readmission eligibility and billing use before formal operational or clinical decisions.
+- Review and approve the proposed refresh schedule and assign operational ownership.
+- A prior readmission result of 33,179 encounters is mentioned as an unverified discrepancy; its raw output was not retained and no source version or data snapshot is known.
+- A fully cold operating-system cache measurement, production capacity study, external alerting, automatic retries, log rotation, and long-term scheduler reliability remain unverified.
+- The scale test triples transaction rows but keeps reference-table cardinalities unchanged. Source and reporting schemas share one local database.
+- A clean-room rebuild using only the repository and supplied source files was not run; existing persistent source data was preserved. The saved refresh-validation runs predate the restored single-database setup. Current 1× and 3× query reconciliation was rerun, but the refresh itself and integration fixtures have not been rerun after that architecture change.
+- The client memo, NoSQL suitability memo, architecture records, refresh runbook, and beyond-brief improvement description are present; business-owner review is still appropriate before submission or operational use.
 
 ## 9. Conclusion
 
@@ -350,4 +355,4 @@ The source assessment identifies material risks involving department attribution
 
 The baseline demonstrates a major performance bottleneck in the thirty-day readmission query, which took over 53 minutes to complete. This measured result provides a concrete reference for evaluating the reporting-layer implementation.
 
-Final conclusions about the reporting solution will depend on completing the outstanding benchmarks, validating the reporting model, and demonstrating its accuracy and performance.
+The current model has exact source/reporting matches for all four reports at both original and 3× transaction volumes, and the current single-database benchmark provides PostgreSQL-buffer-cold and repeated warm timings at both scales. Remaining limitations include OS cache state, business-definition approval, historical artifact provenance, and production-operations evidence; these results should not be presented as a production service commitment.

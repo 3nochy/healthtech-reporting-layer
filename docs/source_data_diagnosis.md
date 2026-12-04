@@ -28,8 +28,9 @@ The schema declares primary keys but does not declare foreign-key constraints
 for the relationships assessed. Relationship integrity must therefore be
 validated explicitly.
 
-Evidence: `evidence/diagnosis/source_schema.txt` and
-`evidence/diagnosis/source_quality_checks.txt`.
+Evidence: `evidence/diagnosis/source_table_inventory.log`,
+`evidence/diagnosis/source_schema.log`, and
+`evidence/diagnosis/source_quality_checks.log`.
 
 ## Risk-Ranked Findings
 
@@ -57,6 +58,7 @@ mapping becomes available.
 - No billing rows have a missing charge or paid amount.
 - No billing rows have a negative paid amount.
 - 420 excess rows occur in groups sharing the same non-ID billing attributes.
+- The supplied billing schema contains no currency code.
 
 **Business impact:** Financial totals and payment ratios may be misleading if
 adjustments, credits, refunds, duplicate ingestion, or other accounting
@@ -67,7 +69,8 @@ that rows are duplicates.
 separately, and investigate payment-status and adjustment semantics before
 interpreting differences as errors. Do not automatically delete or deduplicate
 the 420 rows. Reconcile candidate duplicates using business keys and source
-evidence.
+evidence. Report amounts in source units without assigning a currency or
+presenting them as audited revenue.
 
 ### 3. Billing rows with unknown encounters
 
@@ -123,6 +126,32 @@ misattribution.
 automatically correct conflicts. Use the encounter's recorded specialty for
 specialty-based metrics unless further evidence justifies another rule.
 Document attribution limitations.
+
+#### Historical Provider Department Recoverability
+
+**Conclusion: partially recoverable, with high confidence about the limits.**
+The supplied source schema stores only each provider's current department; it
+contains no effective-dated provider-department history or audit log.
+
+- 81,254 encounters have a department recorded on the encounter. This is
+  evidence of the department recorded for that encounter, not a complete
+  provider assignment history.
+- 57,434 encounters have no department recorded. Of these, 57,342 link to a
+  provider with a current department and 92 do not link to a provider.
+- 3,649 encounters have a recorded department that differs from the linked
+  provider's current department. This confirms current assignments cannot be
+  used as a reliable historical substitute; it does not establish when or why
+  the assignment changed.
+
+The 81,254 recorded encounter departments can be used for encounter-level
+attribution, subject to source accuracy. The missing 57,434 values cannot be
+reliably reconstructed from this extract. Provider department snapshots are
+recorded by successful reporting refreshes from this point onward, so future
+changes are partially recoverable. The exact effective date remains unknown
+between refreshes. Confidence is high that effective-dated history is absent
+from the supplied schema, and low that any current department is historically
+correct for an encounter without a recorded department. An HR or audit source
+with effective dates would be needed to improve historical recovery.
 
 ### 7. Invalid or incomplete encounter dates
 
@@ -207,7 +236,8 @@ require business definitions or source-system reconciliation.
 
 ## Evidence
 
-- `evidence/diagnosis/source_schema.txt`
-- `evidence/diagnosis/source_quality_checks.txt`
-- `evidence/diagnosis/department_attribution_checks.txt`
-- `evidence/diagnosis/department_conflict_analysis.txt`
+- `evidence/diagnosis/source_schema.log`
+- `evidence/diagnosis/source_table_inventory.log`
+- `evidence/diagnosis/source_quality_checks.log`
+- `evidence/diagnosis/department_attribution_checks.log`
+- `evidence/diagnosis/department_conflict_analysis.log`

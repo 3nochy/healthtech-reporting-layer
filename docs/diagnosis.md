@@ -289,6 +289,29 @@ The findings establish the following requirements for the reporting layer:
 7. Validate reporting outputs against source definitions before claiming parity.
 8. Benchmark source and reporting queries under comparable conditions.
 
+### 6.1 Reporting-Layer Validation and Paired Performance Comparison
+
+The reporting layer was populated from the clinical source and its four business queries were executed. Saved source and reporting outputs were compared using the same business definitions.
+
+| Business question | Source runtime | Reporting runtime | Validation |
+|---|---:|---:|---|
+| Monthly encounters and distinct patients | 366.054 ms | 379.898 ms | 864 groups; no differences |
+| Diagnosis and procedure combinations | 1,580.914 ms | 742.592 ms | 555 rows; exact match |
+| Thirty-day readmission by specialty | 3,193,712.662 ms | 443.583 ms | 12 specialties; exact match |
+| Billing charges and payments by specialty | 472.440 ms | 436.322 ms | 312 rows; exact match |
+
+These timings are the latest captured paired runs. They supersede earlier timing figures for this particular comparison, but the original baseline records remain preserved. The readmission baseline was not rerun because its recorded execution took over 53 minutes.
+
+The saved output comparisons found no result differences for any of the four questions. The readmission comparison also confirmed 137,848 eligible index encounters and 33,035 readmitted index encounters in both layers.
+
+The paired timings are individual observations, not formal cold-cache or warm-cache benchmarks. Execution time can vary with cache state, system load, and query planning. The monthly encounter query was slightly slower in this run; the other three reporting queries were faster. The observed readmission improvement is substantial, but repeated controlled benchmarks are required before generalizing the performance result.
+
+The reporting layer preserves unresolved relationships instead of silently repairing source data. Readmission eligibility, recorded specialty attribution, billing treatment, and diagnosis/procedure co-occurrence remain subject to the definitions and limitations documented above.
+
+**Reporting SQL:** `reporting/queries/`
+
+**Comparison evidence:** `evidence/reporting/monthly_encounters_baseline.txt`, `evidence/reporting/monthly_encounters_reporting.txt`, `evidence/reporting/diagnosis_procedure_baseline.txt`, `evidence/reporting/diagnosis_procedure_reporting.txt`, `evidence/reporting/readmission_validation.txt`, `evidence/reporting/billing_baseline.txt`, and `evidence/reporting/billing_reporting.txt`.
+
 ## 7. Evidence Register
 
 | Artifact | Purpose |
@@ -303,18 +326,23 @@ The findings establish the following requirements for the reporting layer:
 | `baseline/billing_revenue_by_specialty.sql` | Business Question 4 baseline |
 | `evidence/diagnosis/` | Captured diagnostic outputs |
 | `evidence/baseline/` | Captured baseline outputs |
+| `reporting/reporting_schema.sql` | Reporting-layer table definitions |
+| `reporting/reporting_load.sql` | Transactional reporting refresh and reconciliation checks |
+| `reporting/queries/` | Four reporting-layer business queries |
+| `docs/erd/reporting_layer.dbml` | Reporting-layer dimensional model |
+| `evidence/reporting/` | Reporting outputs, paired query results, and readmission validation |
+| `evidence/reporting_load_output.txt` | Captured reporting refresh output |
 
 ## 8. Outstanding Work Before Final Submission
 
-The following items remain open until supported by captured evidence:
+The following items remain open before final submission:
 
 - Complete formal cold-cache and warm-cache benchmark runs.
 - Run and record benchmarks at the required increased data scale.
-- Build and document the reporting schema and refresh behaviour.
-- Validate reporting outputs against source definitions and results.
-- Compare source and reporting query performance using equivalent workloads.
-- Document architecture decisions, historical attribution limitations, and client recommendations.
-- Run repository checks and confirm that documentation matches the saved evidence.
+- Complete and review the architecture decision records, including fact grain, diagnosis/procedure relationships, pre-computation, and provider department history.
+- Complete the NoSQL suitability memo and the client recommendation memo for Dr. Efua Mensah.
+- Finalize and validate the built improvement beyond the core reporting-layer requirements.
+- Run repository checks and confirm that documentation, ERDs, and evidence agree.
 
 ## 9. Conclusion
 

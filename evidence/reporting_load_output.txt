@@ -1,0 +1,39 @@
+BEGIN
+DELETE 235126
+DELETE 136612
+DELETE 138688
+DELETE 15
+DELETE 37
+DELETE 3
+DELETE 33
+DELETE 12
+DELETE 318
+DELETE 40520
+DELETE 752
+INSERT 0 752
+INSERT 0 40520
+INSERT 0 12
+INSERT 0 318
+INSERT 0 33
+INSERT 0 3
+INSERT 0 37
+INSERT 0 15
+INSERT 0 138688
+INSERT 0 136612
+INSERT 0 235126
+DO
+COMMIT
+        table_name        | row_count
+--------------------------+-----------
+ dim_date                 |       752
+ dim_department           |        33
+ dim_diagnosis            |        37
+ dim_patient              |     40520
+ dim_procedure            |        15
+ dim_provider             |       318
+ dim_specialty            |        12
+ dim_visit_type           |         3
+ fact_billing             |    136612
+ fact_diagnosis_procedure |    235126
+ fact_encounter           |    138688
+(11 rows)

@@ -1,0 +1,8 @@
+Baseline specialties: 12
+Reporting specialties: 12
+Baseline eligible encounters: 137,848
+Reporting eligible encounters: 137,848
+Baseline readmitted encounters: 33,035
+Reporting readmitted encounters: 33,035
+Different specialty rows: 0
+RESULT: MATCH

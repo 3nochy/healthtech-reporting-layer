@@ -22,5 +22,27 @@ services:
       timeout: 5s
       retries: 10
 
+  refresh-runner:
+    image: postgres:16.15
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: healthtech
+      PGUSER: healthtech
+      PGPASSWORD: ${HEALTHTECH_DB_PASSWORD:?Set HEALTHTECH_DB_PASSWORD in your .env file}
+      REFRESH_AT: ${REPORTING_REFRESH_AT:-06:00}
+      TZ: Africa/Accra
+    volumes:
+      - ./reporting:/project/reporting:ro
+      - ./operations/refresh_runner.sh:/project/operations/refresh_runner.sh:ro
+      - reporting_refresh_logs:/var/log/reporting-refresh
+    entrypoint: ["bash", "/project/operations/refresh_runner.sh"]
+    command: ["schedule"]
+    restart: unless-stopped
+
 volumes:
   healthtech_pgdata:
+  reporting_refresh_logs:
